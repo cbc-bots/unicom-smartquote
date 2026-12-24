@@ -1,0 +1,21 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+;(async()=>{const b=await chromium.launch({channel:'chrome'});try{let p=await b.newPage({viewport:{width:1447,height:889}});p.setDefaultTimeout(3000);p.on('pageerror',e=>{console.log(e.message);process.exitCode=1})
+await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('../../联通智报.html')).href)
+let button=s=>p.getByRole('button',{name:s,exact:true}).first().click()
+for(let i of [0,1,0,1]){
+await button('导入需求')
+if(!i)await p.screenshot({path:'demo-import.png'})
+await p.locator('.presetBar button').nth(i).click()
+await p.waitForSelector('.demoSource')
+if(i)await p.screenshot({path:'demo-review.png'})
+console.log(await p.locator('.fields input').evaluateAll(xs=>xs.map(x=>x.value)),await p.locator('.edrow').count())
+await p.locator('.flow .primary').click()
+assert.match(await p.innerText('.estimate'),i?/303,408/:/150,000/)
+if(!i)assert.match(await p.innerText('.rivals'),/138,000/)
+await button('正式报价文件')
+await p.check('.confirm input')
+for(let k of [0,1,2]){let [d]=await Promise.all([p.waitForEvent('download'),p.locator('.downloads button').nth(k).click()]);assert.equal(await d.failure(),null)}
+await button('保存至报价记录');await button('营销展台')
+}
+await button('跟进客户');assert.equal(await p.locator('.customerPage button.tr').count(),26);console.log('passed')
+}finally{await b.close()}})()

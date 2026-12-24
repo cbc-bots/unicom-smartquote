@@ -1,0 +1,19 @@
+{
+  "name": "unicom-smartquote",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "cd smartquote/marketing && node build.cjs",
+    "test": "npm run build && cd smartquote/marketing && node check-layout.cjs && node demo-check.cjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.96.0",
+    "playwright": "^1.66.1",
+    "postal-mime": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xlsx": "^0.18.5"
+  }
+}
